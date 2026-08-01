@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>砂丘！コナン！高原グルメ！家族で行く鳥取・大山・蒜山 2泊3日の大冒険</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Paytone+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dune:#e7c088; --sunset:#f08c1e; --mount:#3e7d4f; --meadow:#8fbf5f;
+    --sea:#2277a8; --sun:#ffcc33; --berry:#e34e4e; --ink:#40342a; --cream:#fdf6e9;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; color:var(--ink); background:var(--cream);
+    font-family:'Zen Kaku Gothic New', sans-serif; line-height:1.7;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(255,204,51,.14), transparent 30%),
+      radial-gradient(circle at 88% 20%, rgba(34,119,168,.08), transparent 32%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='20' cy='30' r='1.2' fill='%2340342a' opacity='.06'/%3E%3Ccircle cx='90' cy='80' r='1.2' fill='%2340342a' opacity='.05'/%3E%3Ccircle cx='120' cy='20' r='1' fill='%2340342a' opacity='.06'/%3E%3Ccircle cx='50' cy='110' r='1.4' fill='%2340342a' opacity='.05'/%3E%3C/svg%3E");
+  }
+  .disp{ font-family:'Mochiy Pop One', sans-serif; font-weight:400; }
+  .num{ font-family:'Paytone One', sans-serif; }
+
+  .wrap{ max-width:760px; margin:0 auto; padding:0 16px; }
+  section{ padding:56px 0 24px; }
+
+  /* ===== reveal on scroll ===== */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ transition:none; opacity:1; transform:none; } }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative; overflow:hidden; padding:52px 0 64px; text-align:center;
+    background:linear-gradient(175deg, #2b74a3 0%, #5ba3c9 26%, #ffdf8a 55%, #f0a24e 78%, #e7c088 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:64px;
+    background:var(--cream);
+    clip-path:polygon(0 62%, 8% 40%, 19% 70%, 31% 34%, 44% 66%, 57% 30%, 70% 64%, 82% 38%, 93% 68%, 100% 44%, 100% 100%, 0 100%);
+  }
+  .hero h1{ margin:14px 0 8px; font-size:clamp(26px,6.4vw,44px); line-height:1.35; color:#fff;
+    text-shadow:0 3px 0 rgba(64,52,42,.35), 0 8px 22px rgba(0,0,0,.25); letter-spacing:.02em; }
+  .hero .sub{ display:inline-block; background:rgba(255,255,255,.92); color:var(--ink);
+    border-radius:999px; padding:8px 20px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.15); }
+  .hero-badge{ display:inline-block; background:var(--berry); color:#fff; border-radius:999px;
+    padding:6px 18px; font-size:14px; letter-spacing:.14em; box-shadow:0 4px 0 rgba(0,0,0,.18);
+    transform:rotate(-2deg); }
+
+  .collage{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:26px auto 0; max-width:680px; padding:0 14px; }
+  .collage .ph:nth-child(1){ grid-column:span 4; transform:rotate(-1.4deg); }
+  .collage .ph:nth-child(2){ grid-column:span 2; transform:rotate(2deg); }
+  .collage .ph:nth-child(3){ grid-column:span 2; transform:rotate(1.6deg); }
+  .collage .ph:nth-child(4){ grid-column:span 2; transform:rotate(-2deg); }
+  .collage .ph:nth-child(5){ grid-column:span 2; transform:rotate(1deg); }
+
+  /* ===== photo placeholder（写真スロット）===== */
+  .ph{ position:relative; border-radius:14px; overflow:hidden; background:#fff;
+    padding:7px 7px 26px; box-shadow:0 6px 16px rgba(64,52,42,.18); }
+  .ph-scene{ position:relative; border-radius:9px; overflow:hidden; display:flex; align-items:center;
+    justify-content:center; min-height:110px; height:100%; }
+  .ph-scene .big{ font-size:clamp(40px,9vw,64px); filter:drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+  .ph-scene .deco{ position:absolute; font-size:clamp(18px,4vw,26px); opacity:.9; }
+  .ph-label{ position:absolute; left:0; right:0; bottom:4px; text-align:center; font-size:11px;
+    color:#8a7a66; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; }
+  .ph img{ width:100%; height:100%; object-fit:cover; border-radius:9px; display:block; }
+  .ph-tall .ph-scene{ min-height:190px; }
+
+  /* ===== cards ===== */
+  .card{ background:#fff; border-radius:20px; padding:20px; box-shadow:0 8px 24px rgba(64,52,42,.10);
+    border:2px solid rgba(64,52,42,.06); }
+  .catch{ font-size:clamp(19px,4.6vw,26px); line-height:1.45; margin:6px 0 4px; }
+  .chip{ display:inline-block; background:var(--sun); border-radius:999px; padding:2px 12px;
+    font-size:12px; font-weight:700; letter-spacing:.06em; }
+  .kid-say{ background:#fff6d9; border:2px dashed var(--sunset); border-radius:16px; padding:12px 16px;
+    font-weight:700; position:relative; margin-top:14px; }
+  .kid-say::before{ content:"🗣️ こどもポイント"; display:block; font-size:11px; color:var(--sunset); letter-spacing:.1em; }
+  .wife-note{ background:linear-gradient(120deg,#ffe9ee,#fff3f0); border-radius:16px; padding:14px 18px;
+    border-left:6px solid var(--berry); font-weight:700; margin-top:18px; }
+  .wife-note small{ display:block; color:var(--berry); letter-spacing:.1em; font-size:11px; }
+
+  .fun-list{ list-style:none; padding:0; margin:10px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .fun-list li{ background:var(--cream); border:1.5px solid rgba(64,52,42,.14); border-radius:999px;
+    padding:5px 14px; font-size:13.5px; font-weight:500; }
+
+  /* ===== day header ===== */
+  .day-head{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .day-stamp{ flex:none; width:84px; height:84px; border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:#fff; transform:rotate(-6deg);
+    box-shadow:0 6px 0 rgba(64,52,42,.22); border:3px dashed rgba(255,255,255,.65); }
+  .day-stamp .num{ font-size:30px; line-height:1; }
+  .day-stamp span{ font-size:11px; letter-spacing:.2em; }
+  .day-title{ font-size:clamp(20px,5vw,28px); line-height:1.4; margin:0; }
+  .day1 .day-stamp{ background:var(--sunset); } .day1 .day-title{ color:#c76a0a; }
+  .day2 .day-stamp{ background:var(--sea); }    .day2 .day-title{ color:#1b6390; }
+  .day3 .day-stamp{ background:var(--mount); }  .day3 .day-title{ color:#31663f; }
+
+  /* ===== timeline ===== */
+  .tl{ list-style:none; margin:0 0 26px; padding:0 0 0 26px; border-left:3px dotted rgba(64,52,42,.3); }
+  .tl li{ position:relative; padding:6px 0 6px 10px; font-weight:500; }
+  .tl li::before{ content:""; position:absolute; left:-33px; top:14px; width:11px; height:11px;
+    border-radius:50%; background:var(--sun); border:2.5px solid var(--ink); }
+  .tl li b{ display:inline-block; background:var(--ink); color:#fff; border-radius:6px;
+    font-size:12px; padding:1px 8px; margin-right:8px; vertical-align:1px; }
+
+  /* ===== route ===== */
+  .route{ position:relative; padding-left:44px; }
+  .route::before{ content:""; position:absolute; left:17px; top:12px; bottom:12px; width:6px;
+    background:repeating-linear-gradient(180deg, #b7986a 0 16px, transparent 16px 28px);
+    border-radius:3px; }
+  .route-stop{ position:relative; margin:0 0 14px; }
+  .route-stop .pin{ position:absolute; left:-44px; top:2px; width:40px; height:40px; border-radius:50%;
+    background:#fff; border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-size:20px; box-shadow:0 3px 0 rgba(64,52,42,.2); }
+  .route-stop .card{ padding:12px 16px; border-radius:14px; }
+  .route-car{ font-size:26px; display:inline-block; animation:vroom 1.6s ease-in-out infinite alternate; }
+  @keyframes vroom{ from{ transform:translateX(0);} to{ transform:translateX(8px);} }
+
+  /* ===== buttons / votes ===== */
+  button{ font-family:inherit; cursor:pointer; }
+  .vote-row{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .vote-btn{ flex:1; min-width:96px; min-height:52px; border-radius:14px; border:2.5px solid rgba(64,52,42,.2);
+    background:#fff; font-size:14px; font-weight:700; padding:6px 8px; transition:transform .12s, box-shadow .12s; }
+  .vote-btn:active{ transform:scale(.95); }
+  .vote-btn.on{ border-color:var(--ink); background:var(--sun); box-shadow:0 4px 0 rgba(64,52,42,.25); }
+  .vote-dots{ display:flex; gap:3px; justify-content:center; margin-top:4px; min-height:10px; }
+  .vote-dots i{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+
+  .big-btn{ display:block; width:100%; border:none; border-radius:18px; padding:16px 18px; margin:10px 0;
+    font-size:16.5px; font-weight:900; color:#fff; box-shadow:0 5px 0 rgba(64,52,42,.28);
+    transition:transform .12s; letter-spacing:.04em; }
+  .big-btn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(64,52,42,.28); }
+
+  /* ===== member bar ===== */
+  .member-bar{ position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:rgba(64,52,42,.94); backdrop-filter:blur(6px); padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .member-bar .inner{ max-width:760px; margin:0 auto; display:flex; gap:6px; align-items:center; overflow-x:auto; }
+  .member-bar .label{ color:#ffe9b8; font-size:11px; font-weight:700; flex:none; line-height:1.3; }
+  .m-chip{ flex:none; border:none; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700;
+    background:rgba(255,255,255,.16); color:#fff; opacity:.75; }
+  .m-chip.on{ opacity:1; box-shadow:0 0 0 2.5px #fff inset; }
+  main{ padding-bottom:86px; }
+
+  /* ===== gourmet ===== */
+  .food-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .food-card{ background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 6px 14px rgba(64,52,42,.12);
+    display:flex; flex-direction:column; }
+  .food-card .ph{ border-radius:0; box-shadow:none; padding:0 0 20px; }
+  .food-card .body{ padding:10px 12px 12px; font-size:13px; flex:1; display:flex; flex-direction:column; gap:6px; }
+  .food-card .name{ font-weight:900; font-size:14.5px; }
+  .eat-btn{ margin-top:auto; border:2px solid var(--berry); background:#fff; color:var(--berry);
+    border-radius:999px; padding:7px 10px; font-weight:900; font-size:13px; min-height:40px; }
+  .eat-btn.on{ background:var(--berry); color:#fff; }
+
+  /* ===== ranking ===== */
+  .rank-row{ display:flex; align-items:center; gap:12px; background:#fff; border-radius:14px;
+    padding:10px 14px; margin-bottom:8px; box-shadow:0 4px 10px rgba(64,52,42,.08); }
+  .rank-no{ flex:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:17px; color:#fff; background:#b7a894; }
+  .rank-row:nth-child(1) .rank-no{ background:#e8a90c; box-shadow:0 0 0 3px #ffe9a8; }
+  .rank-row:nth-child(2) .rank-no{ background:#9aa5b1; }
+  .rank-row:nth-child(3) .rank-no{ background:#c07a44; }
+  .rank-bar{ height:8px; border-radius:4px; background:linear-gradient(90deg,var(--sunset),var(--berry)); }
+
+  /* ===== compare / plan cards ===== */
+  .vs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .vs-grid{ grid-template-columns:1fr; } }
+  .plan-card{ border:3px solid rgba(64,52,42,.12); border-radius:18px; background:#fff; padding:16px; position:relative; }
+  .plan-card.picked{ border-color:var(--sunset); box-shadow:0 0 0 4px rgba(240,140,30,.18); }
+  .plan-card .pick-btn{ width:100%; margin-top:10px; border-radius:12px; border:2.5px solid var(--ink);
+    background:#fff; font-weight:900; padding:10px; min-height:48px; font-size:14.5px; }
+  .plan-card.picked .pick-btn{ background:var(--sun); }
+  .tally{ font-size:12.5px; margin-top:8px; color:#7a6a55; font-weight:700; }
+
+  /* ===== missions ===== */
+  .mission{ display:flex; align-items:center; gap:10px; background:#fff; border-radius:12px;
+    padding:10px 14px; margin-bottom:8px; border:2px solid rgba(64,52,42,.1); font-weight:700; }
+  .mission input{ width:22px; height:22px; accent-color:var(--berry); flex:none; }
+  .mission.done{ background:#eef7e6; border-color:var(--meadow); text-decoration:line-through; opacity:.75; }
+
+  /* ===== budget ===== */
+  table{ width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; }
+  th,td{ padding:10px 12px; text-align:left; border-bottom:1px solid rgba(64,52,42,.08); font-size:14px; }
+  th{ background:var(--ink); color:#ffe9b8; font-size:13px; letter-spacing:.06em; }
+  td.yen{ text-align:right; font-weight:700; white-space:nowrap; }
+  tr.total td{ background:#fff6d9; font-weight:900; font-size:15px; }
+
+  /* ===== meeting ===== */
+  .q-block{ margin-bottom:22px; }
+  .q-title{ font-weight:900; margin-bottom:8px; display:flex; gap:8px; align-items:baseline; }
+  .ans-row{ display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+  .ans-row .who{ flex:none; width:86px; font-size:12px; font-weight:900; text-align:right; }
+  .ans-row input{ flex:1; border:2px solid rgba(64,52,42,.15); border-radius:10px; padding:9px 12px;
+    font-family:inherit; font-size:14px; background:#fff; min-width:0; }
+  .ans-row input:focus{ outline:none; border-color:var(--sea); }
+  .name-edit input{ border:2px dashed rgba(64,52,42,.3); border-radius:10px; padding:8px 10px;
+    font-family:inherit; font-weight:900; width:100%; font-size:14px; background:#fff; }
+
+  /* ===== section heading ===== */
+  .sec-head{ text-align:center; margin-bottom:26px; }
+  .sec-head .eyebrow{ display:inline-block; font-size:12px; letter-spacing:.24em; color:#fff;
+    background:var(--ink); padding:4px 16px; border-radius:999px; }
+  .sec-head h2{ font-size:clamp(21px,5.2vw,30px); margin:10px 0 0; line-height:1.4; }
+
+  /* ===== finale ===== */
+  .finale{ background:linear-gradient(180deg,#2b3f63 0%, #1c2c49 100%); color:#fff; text-align:center;
+    padding:64px 0 72px; margin-top:56px; position:relative; overflow:hidden; }
+  .finale .stars i{ position:absolute; color:#ffd76b; opacity:.8; animation:tw 2.4s infinite alternate; font-style:normal; }
+  @keyframes tw{ from{ opacity:.25; } to{ opacity:.95; } }
+  .finale h2{ font-size:clamp(21px,5.4vw,30px); line-height:1.7; }
+  .confetti{ position:fixed; inset:0; pointer-events:none; z-index:99; }
+  .confetti i{ position:absolute; top:-6vh; font-size:24px; font-style:normal; animation:fall 2.6s linear forwards; }
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(560deg); opacity:.4; } }
+
+  .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:96px; background:var(--ink); color:#fff;
+    padding:10px 20px; border-radius:999px; font-weight:700; font-size:14px; z-index:60;
+    box-shadow:0 8px 20px rgba(0,0,0,.3); animation:pop .25s ease; max-width:88vw; text-align:center; }
+  @keyframes pop{ from{ transform:translateX(-50%) scale(.85); opacity:0; } }
+
+  /* ===== print ===== */
+  @media print{
+    .member-bar, .no-print, .toast, .confetti{ display:none !important; }
+    body{ background:#fff; }
+    main{ padding-bottom:0; }
+    .card, .food-card, .plan-card, .rank-row{ box-shadow:none; border:1px solid #ccc; break-inside:avoid; }
+    section{ padding:24px 0 8px; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+    .hero{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* =====================================================================
+   旅行データ（あとから編集しやすいようにここへ集約）
+   type Spot = { id, name, area, day, catchphrase, description, image,
+                 activities, target, category, photo:{grad, big, deco, label} }
+   image に "_assets/xxx.jpg" 等のパスを入れると実写真に差し替わります。
+===================================================================== */
+
+const G = {
+  dune:  "linear-gradient(160deg,#8ec9e8 0%,#bfe0ef 34%,#f2d49a 55%,#dfae62 100%)",
+  sea:   "linear-gradient(165deg,#7fc3e5 0%,#3d8fbf 60%,#2b6f9c 100%)",
+  green: "linear-gradient(160deg,#bfe3f2 0%,#9fd07c 55%,#5f9c4f 100%)",
+  conan: "linear-gradient(150deg,#3f5f9e 0%,#6f8fc9 55%,#c9d8f2 100%)",
+  food:  "linear-gradient(150deg,#fff1d6 0%,#ffd9a0 60%,#f7b56b 100%)",
+  onsen: "linear-gradient(160deg,#f5e0cf 0%,#e8b98f 60%,#c98f66 100%)",
+  night: "linear-gradient(165deg,#31456e 0%,#5a6f9e 60%,#8fa3c9 100%)",
+  art:   "linear-gradient(150deg,#f2e8f7 0%,#cbb3e0 55%,#9a7fc0 100%)",
+};
+
+const SPOTS = [
+  { id:"sakyu", name:"鳥取砂丘", area:"鳥取市", day:1, category:"nature",
+    catchphrase:"目の前に広がる、巨大な砂の世界！",
+    description:"東西16km・南北2.4kmの日本最大級の砂丘。高さ約47mの「馬の背」に登れば、目の前に日本海がドーンと広がる。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/1280px-Tottori-Sakyu_Tottori_Japan.JPG",
+    photo:{ grad:G.dune, big:"🏜️", deco:["🌊","🐪","☀️"], label:"鳥取砂丘（馬の背）　写真: Hashi photo, CC BY-SA 3.0, via Wikimedia Commons" },
+    activities:["砂山を全力ダッシュ","家族で馬の背に登頂チャレンジ","砂丘でジャンプ写真","日本海をながめる","ラクダ乗り・パラグライダー体験も候補"],
+    kidSay:"巨大な砂場みたい！どこまで登れるか家族で挑戦！",
+    target:["中学生","小学生","夫"] },
+  { id:"suna-museum", name:"砂の美術館", area:"鳥取市", day:1, category:"museum",
+    catchphrase:"全部、砂でできている巨大アート！",
+    description:"世界トップクラスの砂像彫刻家が作る「砂で世界旅行」。細かさとスケールに大人も子どもも絶句するレベル。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sand_sculpture_%E2%80%9COda_Nobunaga%E2%80%9D_by_Dmitrii_Klimenko%2C_The_Sand_Museum%2C_Tottori_2025.jpg/1280px-Sand_sculpture_%E2%80%9COda_Nobunaga%E2%80%9D_by_Dmitrii_Klimenko%2C_The_Sand_Museum%2C_Tottori_2025.jpg",
+    photo:{ grad:G.onsen, big:"🏰", deco:["✨","🗿","📸"], label:"砂の美術館の砂像　写真: WikiArtResearcher, CC BY-SA 4.0, via Wikimedia Commons" },
+    activities:["巨大な砂像を見上げる","世界の文化・建物を知る","写真映えスポット多数","雨の日でも楽しめる"],
+    kidSay:"これ、本当に砂だけでできているの？",
+    target:["中学生","妻","夫"] },
+  { id:"furusatokan", name:"青山剛昌ふるさと館", area:"北栄町", day:2, category:"anime",
+    catchphrase:"名探偵コナンの世界に入り込む！",
+    description:"コナンの作者・青山剛昌先生の故郷にある記念館。原画、仕事場の再現、トリック体験まで、ファン必見の聖地。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gosho-Aoyama_Manga-Factory_Outside.jpg/1280px-Gosho-Aoyama_Manga-Factory_Outside.jpg",
+    photo:{ grad:G.conan, big:"🔍", deco:["🕵️","📚","🎨"], label:"青山剛昌ふるさと館　写真: MaedaAkihiko, CC BY-SA 4.0, via Wikimedia Commons" },
+    activities:["コナンの原画や展示","青山剛昌さんの仕事場再現","トリックやクイズに挑戦","コナングッズをゲット","家族で記念撮影"],
+    kidSay:"アガサ博士のビートルの前で探偵ポーズ！",
+    target:["中学生","小学生"] },
+  { id:"conan-street", name:"コナン通り", area:"北栄町", day:2, category:"anime",
+    catchphrase:"町中にコナンの仲間がいっぱい！",
+    description:"コナン駅からふるさと館まで約1.4kmつづく通り。銅像・マンホール・オブジェが次々に登場。「コナンの家 米花商店街」でグルメと買い物も。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Yura_Station_1.jpg/1280px-Yura_Station_1.jpg",
+    photo:{ grad:G.conan, big:"🕵️‍♂️", deco:["🚉","🌉","🍞"], label:"コナン駅（由良駅）　写真: Tzu-hsun Hsu, CC BY-SA 4.0, via Wikimedia Commons" },
+    activities:["コナン駅・コナン大橋","キャラクター銅像めぐり","コナンマンホール探し","コナンの家 米花商店街"],
+    kidSay:"どっちのチームが先に全部見つけられるか勝負！",
+    target:["中学生","小学生","夫"] },
+  { id:"art-museum", name:"鳥取県立美術館", area:"倉吉市", day:2, category:"museum",
+    catchphrase:"新しい美術館で、見て、感じて、話してみる",
+    description:"2025年春に開館した鳥取の新しいアートスポット。現代アートや体験型展示、建物と広場そのものも楽しめる。雨の日の代替プランにも◎。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tottori_Prefectural_Museum_of_Art.jpg/1280px-Tottori_Prefectural_Museum_of_Art.jpg",
+    photo:{ grad:G.art, big:"🖼️", deco:["🏛️","🎨","🧒"], label:"鳥取県立美術館　写真: Vetalapancavimsatika, CC BY-SA 4.0, via Wikimedia Commons" },
+    activities:["現代アート・体験型展示","建物や広場を楽しむ","家族で感想を話し合う","雨天時の代替スポット"],
+    kidSay:"「これ何に見える？」って家族でクイズしながら見よう！",
+    target:["妻","夫","中学生"] },
+  { id:"daisen", name:"大山", area:"鳥取県西部", day:2, category:"nature",
+    catchphrase:"大きな山と牧場で、空気までおいしい！",
+    description:"中国地方最高峰・伯耆富士とも呼ばれる大山。ふもとには広い牧草地と「大山まきばみるくの里」。名物ソフトクリームは必食。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/5/51/Daisen_01.jpg",
+    photo:{ grad:G.green, big:"⛰️", deco:["🐄","🍦","🌲"], label:"大山（伯耆富士）　写真: kobeoyaji, CC BY 2.1 JP, via Wikimedia Commons" },
+    activities:["大山を背景に家族写真","広い芝生で思いっきり遊ぶ","牧場のソフトクリーム","大山寺周辺の森を散策","温泉でひとやすみ"],
+    kidSay:"牛さんの近くで食べるソフトクリームは特別うまい！",
+    target:["小学生","妻","夫"] },
+  { id:"hiruzen", name:"蒜山高原", area:"岡山県真庭市", day:3, category:"nature",
+    catchphrase:"緑いっぱいの高原で、家族みんなが遊べる！",
+    description:"蒜山三座のふもとに広がる西日本屈指の高原リゾート。ジャージー牛の放牧、サイクリング、遊園地、ご当地グルメが全部そろう。",
+    image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hiruzen_01.jpg/1280px-Hiruzen_01.jpg",
+    photo:{ grad:G.green, big:"🚵", deco:["🐮","⛰️","🌼"], label:"蒜山三座と草原　写真: Reggaeman, CC BY-SA 3.0, via Wikimedia Commons" },
+    activities:["蒜山三座の絶景","ジャージー牛に会う","高原サイクリング","家族向けアクティビティ多数"],
+    kidSay:"最終日もまだまだ遊び足りない人、集合〜！",
+    target:["中学生","小学生","妻","夫"] },
+];
+
+const DAY_FOODS = {
+  1:{ title:"1日目のグルメ", wife:"海鮮と鳥取ならではの味を楽しむグルメデー", items:[
+    { id:"kaisendon", name:"日本海の海鮮丼", desc:"獲れたてピチピチ、宝石箱みたいな丼", emoji:"🍣", grad:G.sea,
+      image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Kaisen-don_001.jpg/1280px-Kaisen-don_001.jpg",
+      label:"海鮮丼イメージ　写真: Ocdp, CC0, via Wikimedia Commons" },
+    { id:"shiroika", name:"白イカ", desc:"透きとおる甘さ、夏の鳥取の主役", emoji:"🦑", grad:G.sea, label:"白イカの刺身の写真" },
+    { id:"mosaebi", name:"モサエビ", desc:"地元でしか食べられない幻のエビ", emoji:"🦐", grad:G.sea, label:"モサエビの写真" },
+    { id:"gyukotsu", name:"鳥取牛骨ラーメン", desc:"ほんのり甘い、ご当地ソウル麺", emoji:"🍜", grad:G.food, label:"牛骨ラーメンの写真" },
+    { id:"nashi", name:"二十世紀梨", desc:"シャリッとみずみずしい鳥取の顔", emoji:"🍐", grad:G.food, label:"二十世紀梨の写真" },
+    { id:"nashisoft", name:"梨ソフトクリーム", desc:"梨の香りがふわっと広がるご当地ソフト", emoji:"🍦", grad:G.food, label:"梨ソフトクリームの写真" },
+  ]},
+  2:{ title:"2日目のグルメ", wife:"鳥取和牛か温泉宿の会席料理を楽しむ、ごほうびディナー", items:[
+    { id:"wagyu", name:"鳥取和牛", desc:"実は和牛のルーツ県。オレイン酸たっぷり", emoji:"🥩", grad:G.food,
+      image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Yonezawa_Beef_Steak.jpg/1280px-Yonezawa_Beef_Steak.jpg",
+      label:"和牛ステーキイメージ　写真: Totti, CC BY-SA 4.0, via Wikimedia Commons" },
+    { id:"daisendori", name:"大山どり", desc:"ジューシーな地元ブランド鶏", emoji:"🍗", grad:G.food, label:"大山どり料理の写真" },
+    { id:"milk", name:"大山の乳製品", desc:"牧場直送のミルク&ヨーグルト", emoji:"🥛", grad:G.green, label:"大山乳製品の写真" },
+    { id:"makibasoft", name:"牧場ソフトクリーム", desc:"みるくの里の濃厚ソフトは行列必至", emoji:"🍦", grad:G.green,
+      image:"https://upload.wikimedia.org/wikipedia/commons/2/24/Nogawa_Park_shop%27s_Soft_ice_cream_in_Nov_2007.jpg",
+      label:"ソフトクリームイメージ　写真: Kazuhiko Maeda, CC BY 2.0, via Wikimedia Commons" },
+    { id:"cheese", name:"チーズ", desc:"高原生まれのできたてチーズ", emoji:"🧀", grad:G.green, label:"大山チーズの写真" },
+    { id:"yasai", name:"地元野菜", desc:"高原の朝どれ野菜はあまい", emoji:"🥬", grad:G.green, label:"地元野菜の写真" },
+    { id:"kaiseki", name:"温泉宿の夕食", desc:"カニ・和牛・地物づくしの会席", emoji:"🍱", grad:G.onsen, label:"温泉宿の会席料理の写真" },
+  ]},
+  3:{ title:"3日目のグルメ", wife:"高原スイーツとご当地グルメを一気に楽しむ！", items:[
+    { id:"yakisoba", name:"ひるぜん焼そば", desc:"B-1グランプリ王者の味噌だれ焼そば", emoji:"🥢", grad:G.food,
+      image:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Hiruzen_Yakisoba_by_Omiya_Yokocho.jpg/1280px-Hiruzen_Yakisoba_by_Omiya_Yokocho.jpg",
+      label:"ひるぜん焼そば　写真: Miyuki Meinaka, CC BY-SA 4.0, via Wikimedia Commons" },
+    { id:"jerseymilk", name:"蒜山ジャージー牛乳", desc:"濃厚なのにすっきり、飲む贅沢", emoji:"🥛", grad:G.green, label:"蒜山ジャージー牛乳の写真" },
+    { id:"jerseysoft", name:"ジャージーソフト", desc:"高原No.1の呼び声高い濃厚ソフト", emoji:"🍦", grad:G.green, label:"ジャージーソフトクリームの写真" },
+    { id:"cheesecake", name:"チーズケーキ", desc:"ジャージーミルクの濃厚スイーツ", emoji:"🍰", grad:G.food, label:"蒜山チーズケーキの写真" },
+    { id:"yogurt", name:"ヨーグルト", desc:"おみやげにも人気の蒜山ブランド", emoji:"🍶", grad:G.green, label:"蒜山ヨーグルトの写真" },
+    { id:"jingisukan", name:"ジンギスカン", desc:"蒜山名物！高原で食べる焼肉", emoji:"🍖", grad:G.food, label:"蒜山ジンギスカンの写真" },
+    { id:"kogenyasai", name:"高原野菜", desc:"蒜山だいこんは全国区のおいしさ", emoji:"🥗", grad:G.green, label:"蒜山高原野菜の写真" },
+    { id:"jerseybeef", name:"蒜山ジャージー牛", desc:"希少なジャージー牛のステーキ", emoji:"🥩", grad:G.food, label:"蒜山ジャージー牛ステーキの写真" },
+  ]},
+};
+
+const RANKING = [
+  { id:"kaisendon", name:"日本海の海鮮丼", emoji:"🍣", desc:"1日目・鳥取市内で" },
+  { id:"wagyu", name:"鳥取和牛", emoji:"🥩", desc:"2日目・ごほうびディナー" },
+  { id:"shiroika", name:"白イカ", emoji:"🦑", desc:"夏の鳥取の主役" },
+  { id:"mosaebi", name:"モサエビ", emoji:"🦐", desc:"地元限定の幻エビ" },
+  { id:"gyukotsu", name:"鳥取牛骨ラーメン", emoji:"🍜", desc:"ご当地ソウル麺" },
+  { id:"nashisweets", name:"二十世紀梨スイーツ", emoji:"🍐", desc:"梨ソフト&パフェ" },
+  { id:"makibasoft", name:"大山牧場ソフト", emoji:"🍦", desc:"みるくの里の名物" },
+  { id:"yakisoba", name:"ひるぜん焼そば", emoji:"🥢", desc:"B-1グランプリ王者" },
+  { id:"jersey", name:"蒜山ジャージー乳製品", emoji:"🥛", desc:"牛乳・ソフト・ヨーグルト" },
+  { id:"kaiseki", name:"温泉宿の会席料理", emoji:"🍱", desc:"2泊目を温泉にすれば…！" },
+];
+
+const MEMBERS_INIT = ["お父さん","お母さん","子ども1","子ども2","子ども3"];
+const M_EMOJI = ["👨","👩","🧑","🧒","👧"];
+const M_COLOR = ["#2277a8","#e34e4e","#f08c1e","#3e7d4f","#b05fbf"];
+
+const MISSIONS = [
+  "コナン像を5つ探そう",
+  "推しキャラクターと写真を撮ろう",
+  "コナンマンホールを見つけよう",
+  "家族で探偵ポーズの写真を撮ろう",
+];
+
+const QUESTIONS = [
+  { id:"q1", text:"一番行きたい場所は？" },
+  { id:"q2", text:"コナンと美術館、どちらを優先したい？" },
+  { id:"q3", text:"3日目は遊園地と自然体験、どちらがいい？" },
+  { id:"q4", text:"泊まりたいのは温泉旅館・ホテル・コテージのどれ？" },
+  { id:"q5", text:"一番食べたいものは？" },
+  { id:"q6", text:"旅行で絶対にやりたいことは？" },
+];
+
+const ROUTE = [
+  { name:"京都", emoji:"🏯", note:"早朝出発！レンタカーで約3時間" },
+  { name:"鳥取砂丘", emoji:"🏜️", note:"1日目：巨大砂丘＆砂の美術館" },
+  { name:"鳥取市内", emoji:"🍣", note:"1日目夜：海鮮グルメ＆宿泊" },
+  { name:"北栄町・コナンスポット", emoji:"🔍", note:"2日目：コナンの町を探検" },
+  { name:"大山", emoji:"⛰️", note:"2日目午後：牧場＆大自然" },
+  { name:"蒜山高原", emoji:"🐮", note:"3日目：遊んで食べてフィナーレ" },
+  { name:"京都", emoji:"🏠", note:"夕方出発→夜に帰宅。おつかれさま！" },
+];
+
+const HERO_POINTS = [
+  { emoji:"🏜️", text:"巨大な鳥取砂丘を歩く" },
+  { emoji:"🔍", text:"名探偵コナンの町を探検" },
+  { emoji:"⛰️", text:"大山の大自然と牧場を満喫" },
+  { emoji:"🎡", text:"蒜山高原で遊園地や体験" },
+  { emoji:"🍣", text:"海鮮・鳥取和牛・乳製品を味わう" },
+  { emoji:"♨️", text:"温泉やコテージでゆっくり" },
+];
+
+const FAMILY_FUN = [
+  { title:"中学生", emoji:"🧑", color:M_COLOR[2], items:["コナン関連スポット","写真撮影","砂丘への挑戦","遊園地","ご当地グルメ"] },
+  { title:"小学生", emoji:"🧒👧", color:M_COLOR[3], items:["巨大な砂場みたいな鳥取砂丘","コナン像探し","牧場の動物","ソフトクリーム","遊園地","コテージや温泉"] },
+  { title:"お母さん", emoji:"👩", color:M_COLOR[1], items:["日本海の海鮮","鳥取和牛","温泉","高原カフェ","梨スイーツ","蒜山乳製品","ゆっくり食事を楽しめる宿"] },
+  { title:"お父さん", emoji:"👨", color:M_COLOR[0], items:["家族の体験","自然や地理を学ぶ","コナンの町歩き","写真やSNS投稿","無理のないドライブルート","家族全員が楽しめる旅程"] },
+];
+
+const STAY2 = [
+  { id:"onsen", name:"温泉旅館", emoji:"♨️", grad:G.onsen, label:"温泉旅館の露天風呂と会席料理の写真",
+    merits:["会席料理など食事を楽しめる","温泉で1日の疲れを取れる","お母さんの満足度が高い"] },
+  { id:"hotel", name:"高原ホテル", emoji:"🏨", grad:G.green, label:"大山・蒜山を望む高原ホテルの写真",
+    merits:["大山や蒜山の景色を独り占め","朝食や乳製品がおいしい","観光地に近く移動が楽"] },
+  { id:"cottage", name:"コテージ", emoji:"🏡", grad:G.night, label:"高原のコテージとBBQの写真",
+    merits:["家族5人でゆっくり過ごせる","子どもが多少騒いでも安心","BBQができる","家族旅行らしい特別感"] },
+];
+
+const BUDGET_ROWS = [
+  ["レンタカー3日間","30,000〜45,000円"],
+  ["高速道路・ガソリン","20,000〜27,000円"],
+  ["宿泊2泊（5人）","55,000〜95,000円"],
+  ["食事","30,000〜50,000円"],
+  ["入場料・体験料","15,000〜30,000円"],
+];
+
+const BUDGET_PLANS = [
+  { name:"節約プラン", emoji:"🐷", price:"約15万〜18万円", color:"#3e7d4f",
+    items:["ビジネスホテル中心","無料・低料金の観光地を多めに","グルメは昼メインでかしこく"] },
+  { name:"バランスプラン", emoji:"⚖️", price:"約19万〜22万円", color:"#f08c1e",
+    items:["1泊はホテル、1泊は温泉かコテージ","グルメと体験を適度に楽しむ","いちばん現実的なおすすめ"] },
+  { name:"ごほうびプラン", emoji:"👑", price:"約23万〜25万円以上", color:"#e34e4e",
+    items:["温泉旅館でゆったり","鳥取和牛や会席料理","体験もたっぷり多めに"] },
+];
+
+/* ============ ストレージ ============ */
+const STORE_KEY = "tottori-trip-2026";
+function loadStore(){
+  try{ const s = localStorage.getItem(STORE_KEY); if(s) return JSON.parse(s); }catch(e){}
+  return null;
+}
+const INIT = {
+  names: MEMBERS_INIT,
+  votes: {},        // {spotId: {memberIdx: "want"|"interested"|"neutral"}}
+  choices: {},      // {day2:{i:"conan"|"museum"}, day3:{i:"park"|"nature"}, stay:{i:"onsen"|...}}
+  foods: {},        // {foodId: {memberIdx: true}}
+  missions: {},     // {idx: true}
+  answers: {},      // {qId: {memberIdx: "text"}}
+  final: {},        // {memberIdx: "go"|"talk"|"other"}
+};
+
+/* ============ 共通部品 ============ */
+function Photo({ image, grad, big, deco = [], label, tall }){
+  const pos = [
+    { left:"12%", top:"14%" }, { right:"12%", top:"18%" }, { right:"18%", bottom:"18%" }, { left:"18%", bottom:"14%" },
+  ];
+  return (
+    <figure className={"ph" + (tall ? " ph-tall" : "")} style={{ margin:0 }} role="img" aria-label={label}>
+      {image
+        ? <img src={image} alt={label} loading="lazy" />
+        : <div className="ph-scene" style={{ background:grad }} aria-hidden="true">
+            <span className="big">{big}</span>
+            {deco.map((d,i)=><span key={i} className="deco" style={pos[i%4]}>{d}</span>)}
+          </div>}
+      <figcaption className="ph-label">📷 {label}</figcaption>
+    </figure>
+  );
+}
+
+function VoteRow({ spotId, store, setStore, member, names }){
+  const rec = store.votes[spotId] || {};
+  const opts = [["want","💖 行きたい"],["interested","👀 気になる"],["neutral","🙂 どちらでも"]];
+  const cast = (choice)=>{
+    setStore(s=>({ ...s, votes:{ ...s.votes, [spotId]:{ ...(s.votes[spotId]||{}), [member]:choice } } }));
+  };
+  return (
+    <div className="vote-row no-print" role="group" aria-label="家族投票">
+      {opts.map(([val,lab])=>{
+        const who = Object.entries(rec).filter(([,v])=>v===val);
+        return (
+          <button key={val} className={"vote-btn"+(rec[member]===val?" on":"")} onClick={()=>cast(val)}
+            aria-pressed={rec[member]===val}>
+            {lab}
+            <span className="vote-dots">{who.map(([i])=><i key={i} style={{background:M_COLOR[i]}} title={names[i]}></i>)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function SpotCard({ spot, store, setStore, member, names }){
+  return (
+    <div className="card reveal" style={{ marginBottom:22 }}>
+      <span className="chip">{spot.area}</span>
+      <h3 className="disp catch">{spot.catchphrase}</h3>
+      <p style={{ margin:"2px 0 12px", fontWeight:900, fontSize:17 }}>📍 {spot.name}</p>
+      <Photo tall image={spot.image} {...spot.photo} />
+      <p style={{ fontSize:14.5, margin:"14px 0 4px" }}>{spot.description}</p>
+      <ul className="fun-list">
+        {spot.activities.map((a,i)=><li key={i}>✅ {a}</li>)}
+      </ul>
+      {spot.kidSay && <div className="kid-say">{spot.kidSay}</div>}
+      <VoteRow spotId={spot.id} store={store} setStore={setStore} member={member} names={names} />
+    </div>
+  );
+}
+
+function FoodGrid({ items, store, setStore, member, wife }){
+  const toggle = (id)=> setStore(s=>{
+    const rec = { ...(s.foods[id]||{}) };
+    if(rec[member]) delete rec[member]; else rec[member]=true;
+    return { ...s, foods:{ ...s.foods, [id]:rec } };
+  });
+  return (
+    <div className="reveal">
+      <div className="food-grid">
+        {items.map(f=>{
+          const n = Object.keys(store.foods[f.id]||{}).length;
+          const on = !!(store.foods[f.id]||{})[member];
+          return (
+            <div key={f.id} className="food-card">
+              <Photo image={f.image} grad={f.grad} big={f.emoji} label={f.label} />
+              <div className="body">
+                <span className="name">{f.name}</span>
+                <span style={{ color:"#7a6a55" }}>{f.desc}</span>
+                <button className={"eat-btn no-print"+(on?" on":"")} onClick={()=>toggle(f.id)} aria-pressed={on}>
+                  {on?"😋 食べたい！":"🍴 食べたい"}{n>0 && ` ×${n}`}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {wife && <div className="wife-note"><small>💐 お母さんへのおすすめ</small>{wife}</div>}
+    </div>
+  );
+}
+
+function PlanChoice({ ckey, options, store, setStore, member, names, title }){
+  const rec = store.choices[ckey] || {};
+  const pick = (val)=> setStore(s=>({ ...s, choices:{ ...s.choices, [ckey]:{ ...(s.choices[ckey]||{}), [member]:val } } }));
+  return (
+    <div className="reveal" style={{ margin:"6px 0 26px" }}>
+      <p style={{ textAlign:"center", fontWeight:900, fontSize:15 }}>🗳️ {title}</p>
+      <div className="vs-grid">
+        {options.map(o=>{
+          const votes = Object.entries(rec).filter(([,v])=>v===o.id);
+          const picked = rec[member]===o.id;
+          return (
+            <div key={o.id} className={"plan-card"+(picked?" picked":"")}>
+              <div style={{ fontSize:15, fontWeight:900 }}>{o.emoji} {o.name}</div>
+              {o.grad && <div style={{ margin:"10px 0" }}><Photo image={o.image} grad={o.grad} big={o.emoji} label={o.label} /></div>}
+              <ul className="fun-list">{o.merits.map((m,i)=><li key={i}>✨ {m}</li>)}</ul>
+              <button className="pick-btn no-print" onClick={()=>pick(o.id)} aria-pressed={picked}>
+                {picked ? "✅ これに投票中" : "この案に投票する"}
+              </button>
+              <div className="tally">
+                {votes.length>0 ? <>いま {votes.length}票：{votes.map(([i])=>names[i]).join("・")}</> : "まだ投票なし"}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function DayHead({ day, title }){
+  return (
+    <div className={"day-head reveal day"+day}>
+      <div className="day-stamp">
+        <span>DAY</span><span className="num">{day}</span>
+      </div>
+      <h2 className="disp day-title">{title}</h2>
+    </div>
+  );
+}
+
+function Timeline({ items }){
+  return (
+    <ul className="tl reveal">
+      {items.map((t,i)=><li key={i}><b>{t[0]}</b>{t[1]}</li>)}
+    </ul>
+  );
+}
+
+function SecHead({ eyebrow, title }){
+  return (
+    <div className="sec-head reveal">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 className="disp">{title}</h2>
+    </div>
+  );
+}
+
+/* ============ アプリ本体 ============ */
+function App(){
+  const [store, setStoreRaw] = useState(()=> loadStore() || INIT);
+  const [member, setMember] = useState(0);
+  const [toast, setToast] = useState(null);
+  const [confetti, setConfetti] = useState(false);
+
+  const setStore = (updater)=> setStoreRaw(prev=>{
+    const next = typeof updater==="function" ? updater(prev) : updater;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(next)); }catch(e){}
+    return next;
+  });
+
+  const names = store.names;
+
+  // scroll reveal
+  useEffect(()=>{
+    const io = new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{ threshold:.08 });
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+    return ()=>io.disconnect();
+  },[]);
+
+  const say = (msg)=>{ setToast(msg); setTimeout(()=>setToast(null), 2600); };
+
+  const castFinal = (val, msg)=>{
+    setStore(s=>({ ...s, final:{ ...s.final, [member]:val } }));
+    if(val==="go"){ setConfetti(true); setTimeout(()=>setConfetti(false), 2800); }
+    say(msg);
+  };
+
+  const foodRank = useMemo(()=>{
+    return RANKING.map(f=>({ ...f, n:Object.keys(store.foods[f.id]||{}).length }))
+      .sort((a,b)=>b.n-a.n);
+  },[store.foods]);
+  const maxFood = Math.max(1, ...foodRank.map(f=>f.n));
+
+  const tallyChoice = (ckey)=>{
+    const rec = store.choices[ckey]||{};
+    const t = {};
+    Object.values(rec).forEach(v=>{ t[v]=(t[v]||0)+1; });
+    return t;
+  };
+
+  const spotWants = useMemo(()=>{
+    return SPOTS.map(sp=>{
+      const rec = store.votes[sp.id]||{};
+      const want = Object.values(rec).filter(v=>v==="want").length;
+      const interested = Object.values(rec).filter(v=>v==="interested").length;
+      return { ...sp, want, interested };
+    }).sort((a,b)=> b.want-a.want || b.interested-a.interested);
+  },[store.votes]);
+
+  return (
+    <main>
+      {/* ============ HERO ============ */}
+      <header className="hero">
+        <div className="wrap">
+          <span className="hero-badge disp">2026.9 連休 ｜ 京都発 2泊3日</span>
+          <h1 className="disp">砂丘！コナン！<br/>高原グルメ！</h1>
+          <p style={{ color:"#fff", fontWeight:900, fontSize:"clamp(15px,4vw,19px)", textShadow:"0 2px 8px rgba(0,0,0,.3)", margin:"4px 0 14px" }}>
+            砂丘を走って、コナンの町を探検して、<br/>大山と蒜山で遊んで食べる、家族の大冒険！
+          </p>
+          <span className="sub">🚗 京都からレンタカーで行く、2泊3日の鳥取・岡山旅行</span>
+          <div className="collage">
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/1280px-Tottori-Sakyu_Tottori_Japan.JPG" grad={G.dune} big="🏜️" deco={["🌊","☀️"]} label="鳥取砂丘（Hashi photo, CC BY-SA 3.0）" />
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Yura_Station_1.jpg/1280px-Yura_Station_1.jpg" grad={G.conan} big="🔍" deco={["🕵️"]} label="コナン駅（Tzu-hsun Hsu, CC BY-SA 4.0）" />
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/5/51/Daisen_01.jpg" grad={G.green} big="⛰️" deco={["🐄"]} label="大山（kobeoyaji, CC BY 2.1 JP）" />
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Hiruzenn_jya-ji.jpg/1280px-Hiruzenn_jya-ji.jpg" grad={G.green} big="🐮" deco={["🍦"]} label="蒜山のジャージー牛（osami, Public domain）" />
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Kaisen-don_001.jpg/1280px-Kaisen-don_001.jpg" grad={G.sea} big="🍣" deco={["🦑"]} label="海鮮丼イメージ（Ocdp, CC0）" />
+          </div>
+        </div>
+      </header>
+
+      {/* ============ 旅のポイント ============ */}
+      <section className="wrap" style={{ paddingTop:30 }}>
+        <div className="card reveal" style={{ background:"#fffdf5" }}>
+          <p className="disp" style={{ textAlign:"center", fontSize:18, margin:"0 0 12px" }}>🎒 この旅、ここがすごい！</p>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))", gap:8 }}>
+            {HERO_POINTS.map((p,i)=>(
+              <div key={i} style={{ display:"flex", gap:10, alignItems:"center", background:"#fff", borderRadius:12,
+                padding:"9px 13px", border:"1.5px solid rgba(64,52,42,.1)", fontWeight:700, fontSize:14 }}>
+                <span style={{ fontSize:22 }}>{p.emoji}</span>{p.text}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ ルートマップ ============ */}
+      <section className="wrap">
+        <SecHead eyebrow="ROUTE MAP" title="旅のルート 🚗＝＝＝＝＝🏁" />
+        <div className="route reveal">
+          {ROUTE.map((r,i)=>(
+            <div key={i} className="route-stop">
+              <span className="pin">{r.emoji}</span>
+              <div className="card">
+                <b style={{ fontSize:15.5 }}>{r.name}</b>
+                <span style={{ display:"block", fontSize:13, color:"#7a6a55" }}>{r.note}</span>
+              </div>
+              {i<ROUTE.length-1 && <span className="route-car" style={{ marginLeft:2 }}>🚗💨</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ DAY 1 ============ */}
+      <section className="wrap">
+        <DayHead day={1} title="いきなり異世界！鳥取砂丘と砂のアート" />
+        <Timeline items={[
+          ["早朝","京都をレンタカーで出発（約3時間のドライブ）"],
+          ["午前","鳥取砂丘に到着！馬の背チャレンジ"],
+          ["午後","砂の美術館で巨大砂像アート鑑賞"],
+          ["夕方","鳥取市内で海鮮＆鳥取グルメ"],
+          ["夜","鳥取市内または温泉地に宿泊"],
+        ]} />
+        {SPOTS.filter(s=>s.day===1).map(s=>(
+          <SpotCard key={s.id} spot={s} store={store} setStore={setStore} member={member} names={names} />
+        ))}
+        <h3 className="disp reveal" style={{ fontSize:19 }}>🍽️ {DAY_FOODS[1].title}</h3>
+        <FoodGrid items={DAY_FOODS[1].items} store={store} setStore={setStore} member={member} wife={DAY_FOODS[1].wife} />
+      </section>
+
+      {/* ============ DAY 2 ============ */}
+      <section className="wrap">
+        <DayHead day={2} title="コナンの町を探検して、大山の自然へ！" />
+        <Timeline items={[
+          ["朝","鳥取市から北栄町へ（約40分）"],
+          ["午前","青山剛昌ふるさと館＆コナン通り探検"],
+          ["昼","コナンの家 米花商店街でランチ＆買い物"],
+          ["午後","大山方面へ移動（約1時間）"],
+          ["夕方","牧場や大山寺周辺をのんびり散策"],
+          ["夜","大山または蒜山で宿泊"],
+        ]} />
+        {["furusatokan","conan-street"].map(id=>(
+          <SpotCard key={id} spot={SPOTS.find(s=>s.id===id)} store={store} setStore={setStore} member={member} names={names} />
+        ))}
+
+        {/* ミッション */}
+        <div className="card reveal" style={{ marginBottom:22, background:"#f4f7ff", borderColor:"rgba(63,95,158,.25)" }}>
+          <p className="disp" style={{ margin:"0 0 10px", fontSize:17 }}>🕵️ コナンの町 探偵ミッション</p>
+          {MISSIONS.map((m,i)=>(
+            <label key={i} className={"mission"+(store.missions[i]?" done":"")}>
+              <input type="checkbox" checked={!!store.missions[i]}
+                onChange={()=>setStore(s=>({ ...s, missions:{ ...s.missions, [i]:!s.missions[i] } }))} />
+              {m}
+            </label>
+          ))}
+          <p style={{ fontSize:12.5, color:"#5a6a8a", margin:"8px 0 0" }}>※当日、家族でチェックしながら町を探検しよう！</p>
+        </div>
+
+        {/* 美術館カード＋プラン選択 */}
+        <SpotCard spot={SPOTS.find(s=>s.id==="art-museum")} store={store} setStore={setStore} member={member} names={names} />
+        <PlanChoice ckey="day2" title="2日目、どっちのプランにする？" store={store} setStore={setStore} member={member} names={names}
+          options={[
+            { id:"conan", name:"コナンをしっかり楽しむプラン", emoji:"🔍",
+              merits:["ふるさと館をじっくり満喫","ミッション全制覇を目指す","米花商店街でゆっくりランチ"] },
+            { id:"museum", name:"美術館も楽しむプラン", emoji:"🖼️",
+              merits:["コナンは午前でコンパクトに","午後に鳥取県立美術館へ","雨の日はこちらが安心"] },
+          ]} />
+
+        <SpotCard spot={SPOTS.find(s=>s.id==="daisen")} store={store} setStore={setStore} member={member} names={names} />
+        <h3 className="disp reveal" style={{ fontSize:19 }}>🍽️ {DAY_FOODS[2].title}</h3>
+        <FoodGrid items={DAY_FOODS[2].items} store={store} setStore={setStore} member={member} wife={DAY_FOODS[2].wife} />
+      </section>
+
+      {/* ============ DAY 3 ============ */}
+      <section className="wrap">
+        <DayHead day={3} title="蒜山高原で遊んで、食べて、旅のフィナーレ！" />
+        <Timeline items={[
+          ["朝","蒜山高原を観光スタート"],
+          ["午前","遊園地 or 自然体験（家族投票で決定！）"],
+          ["昼","ひるぜん焼そば＆ジャージーグルメ"],
+          ["午後","おみやげを買って京都へ出発（約2.5時間）"],
+          ["夜","夕方〜夜に帰宅。ただいま〜！"],
+        ]} />
+        <SpotCard spot={SPOTS.find(s=>s.id==="hiruzen")} store={store} setStore={setStore} member={member} names={names} />
+
+        <PlanChoice ckey="day3" title="3日目のメイン、どっちにする？" store={store} setStore={setStore} member={member} names={names}
+          options={[
+            { id:"park", name:"選択肢A：ヒルゼン高原センター・ジョイフルパーク", emoji:"🎡", grad:G.food,
+              image:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Joyful_Park_01.jpg/1280px-Joyful_Park_01.jpg",
+              label:"ジョイフルパーク園内（Phronimoi, CC BY-SA 3.0）",
+              merits:["旅の最後は高原の遊園地！","小学生でも楽しめる乗り物","中学生も楽しめる絶叫系","家族で一緒に乗れるアトラクション"] },
+            { id:"nature", name:"選択肢B：自然・体験プラン", emoji:"🚲", grad:G.green,
+              image:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hiruzen_01.jpg/1280px-Hiruzen_01.jpg",
+              label:"蒜山高原（Reggaeman, CC BY-SA 3.0）",
+              merits:["高原サイクリング","牧場体験・アイスクリーム作り","ハーブガーデン＆芝生遊び","絶景の高原ドライブ"] },
+          ]} />
+
+        <h3 className="disp reveal" style={{ fontSize:19 }}>🍽️ {DAY_FOODS[3].title}</h3>
+        <FoodGrid items={DAY_FOODS[3].items} store={store} setStore={setStore} member={member} wife={DAY_FOODS[3].wife} />
+      </section>
+
+      {/* ============ 家族それぞれの楽しみ方 ============ */}
+      <section className="wrap">
+        <SecHead eyebrow="FOR EVERYONE" title="家族それぞれの楽しみ方 👨‍👩‍👧‍👦" />
+        <div className="vs-grid">
+          {FAMILY_FUN.map((f,i)=>(
+            <div key={i} className="card reveal" style={{ borderTop:`6px solid ${f.color}` }}>
+              <p className="disp" style={{ margin:"0 0 8px", fontSize:17 }}>{f.emoji} {f.title}のお楽しみ</p>
+              <ul className="fun-list">{f.items.map((it,j)=><li key={j}>💛 {it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 宿泊 ============ */}
+      <section className="wrap">
+        <SecHead eyebrow="STAY" title="どこに泊まる？ 🌙" />
+        <div className="card reveal" style={{ marginBottom:18 }}>
+          <span className="chip" style={{ background:"var(--sea)", color:"#fff" }}>1泊目</span>
+          <h3 className="disp catch" style={{ fontSize:19 }}>🏨 鳥取市内ホテル</h3>
+          <Photo grad={G.night} big="🏨" deco={["🌙","🍣"]} label="鳥取市内ホテルの外観と客室の写真" />
+          <ul className="fun-list" style={{ marginTop:12 }}>
+            <li>✨ 砂丘から近い</li><li>✨ 海鮮のお店に行きやすい</li>
+            <li>✨ 宿泊費を抑えやすい</li><li>✨ 2日目の移動がしやすい</li>
+          </ul>
+        </div>
+        <PlanChoice ckey="stay" title="2泊目はどのタイプに泊まりたい？" store={store} setStore={setStore} member={member} names={names}
+          options={STAY2.map(s=>({ id:s.id, name:s.name, emoji:s.emoji, grad:s.grad, label:s.label, merits:s.merits }))} />
+      </section>
+
+      {/* ============ グルメランキング ============ */}
+      <section className="wrap">
+        <SecHead eyebrow="GOURMET RANKING" title="食べたいものランキング 🍴" />
+        <p className="reveal" style={{ textAlign:"center", fontSize:13.5, color:"#7a6a55", marginTop:-14 }}>
+          各グルメの「食べたい」ボタンを押すと、家族のランキングがリアルタイムで変わるよ！
+        </p>
+        <div className="reveal">
+          {foodRank.map((f,i)=>(
+            <div key={f.id} className="rank-row">
+              <span className="rank-no num">{i+1}</span>
+              <span style={{ fontSize:24 }}>{f.emoji}</span>
+              <div style={{ flex:1, minWidth:0 }}>
+                <b style={{ fontSize:14.5 }}>{f.name}</b>
+                <span style={{ display:"block", fontSize:12, color:"#7a6a55" }}>{f.desc}</span>
+                <div className="rank-bar" style={{ width:`${(f.n/maxFood)*100}%`, minWidth:f.n?12:0, marginTop:3 }}></div>
+              </div>
+              <b style={{ flex:"none", fontSize:13 }}>{f.n>0?`😋×${f.n}`:"—"}</b>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 予算 ============ */}
+      <section className="wrap">
+        <SecHead eyebrow="BUDGET" title="旅の予算はどれくらい？ 💰" />
+        <div className="card reveal" style={{ marginBottom:18, padding:0, overflow:"hidden" }}>
+          <table>
+            <thead><tr><th>項目（5人家族）</th><th style={{ textAlign:"right" }}>目安</th></tr></thead>
+            <tbody>
+              {BUDGET_ROWS.map((r,i)=><tr key={i}><td>{r[0]}</td><td className="yen">{r[1]}</td></tr>)}
+              <tr className="total"><td>合計</td><td className="yen">約150,000〜250,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:12 }}>
+          {BUDGET_PLANS.map((p,i)=>(
+            <div key={i} className="card reveal" style={{ borderTop:`6px solid ${p.color}` }}>
+              <p className="disp" style={{ margin:0, fontSize:16 }}>{p.emoji} {p.name}</p>
+              <p className="num" style={{ fontSize:20, color:p.color, margin:"4px 0 8px" }}>{p.price}</p>
+              <ul className="fun-list">{p.items.map((it,j)=><li key={j}>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 家族会議 ============ */}
+      <section className="wrap" id="meeting">
+        <SecHead eyebrow="FAMILY MEETING" title="家族会議をはじめよう 🗣️" />
+        <div className="card reveal" style={{ marginBottom:18, background:"#fffdf5" }}>
+          <p style={{ fontWeight:900, margin:"0 0 10px" }}>✏️ まずは名前を入れよう（タップで編集できるよ）</p>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(120px,1fr))", gap:8 }} className="name-edit">
+            {names.map((n,i)=>(
+              <label key={i} style={{ fontSize:12, fontWeight:900, color:M_COLOR[i] }}>
+                {M_EMOJI[i]} メンバー{i+1}
+                <input value={n} aria-label={`メンバー${i+1}の名前`}
+                  onChange={e=>setStore(s=>{ const nn=[...s.names]; nn[i]=e.target.value||MEMBERS_INIT[i]; return { ...s, names:nn }; })} />
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="card reveal">
+          {QUESTIONS.map((q,qi)=>(
+            <div key={q.id} className="q-block">
+              <div className="q-title"><span className="chip" style={{ background:"var(--sea)", color:"#fff" }}>Q{qi+1}</span>{q.text}</div>
+              {names.map((n,i)=>(
+                <div key={i} className="ans-row">
+                  <span className="who" style={{ color:M_COLOR[i] }}>{M_EMOJI[i]} {n}</span>
+                  <input value={(store.answers[q.id]||{})[i]||""} placeholder="ここに書いてね"
+                    aria-label={`${q.text}（${n}の回答）`}
+                    onChange={e=>setStore(s=>({ ...s, answers:{ ...s.answers, [q.id]:{ ...(s.answers[q.id]||{}), [i]:e.target.value } } }))} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 投票結果 ============ */}
+      <section className="wrap" id="results">
+        <SecHead eyebrow="RESULTS" title="家族の投票結果 📊" />
+        <div className="card reveal" style={{ marginBottom:18 }}>
+          <p className="disp" style={{ margin:"0 0 10px", fontSize:16 }}>💖 行きたいスポットランキング</p>
+          {spotWants.map((sp,i)=>(
+            <div key={sp.id} className="rank-row" style={{ boxShadow:"none", border:"1.5px solid rgba(64,52,42,.08)" }}>
+              <span className="rank-no num">{i+1}</span>
+              <div style={{ flex:1 }}>
+                <b style={{ fontSize:14 }}>{sp.name}</b>
+                <span style={{ display:"block", fontSize:12, color:"#7a6a55" }}>DAY{sp.day}・{sp.area}</span>
+              </div>
+              <span style={{ fontSize:13, fontWeight:900 }}>💖{sp.want} ／ 👀{sp.interested}</span>
+            </div>
+          ))}
+        </div>
+        <div className="vs-grid">
+          {[
+            { key:"day2", title:"2日目プラン", labels:{ conan:"🔍 コナン重視", museum:"🖼️ 美術館も" } },
+            { key:"day3", title:"3日目プラン", labels:{ park:"🎡 遊園地", nature:"🚲 自然体験" } },
+            { key:"stay", title:"2泊目の宿", labels:{ onsen:"♨️ 温泉旅館", hotel:"🏨 高原ホテル", cottage:"🏡 コテージ" } },
+          ].map(g=>{
+            const t = tallyChoice(g.key);
+            return (
+              <div key={g.key} className="card reveal">
+                <p className="disp" style={{ margin:"0 0 8px", fontSize:15 }}>🗳️ {g.title}</p>
+                {Object.entries(g.labels).map(([id,lab])=>(
+                  <div key={id} style={{ display:"flex", justifyContent:"space-between", fontWeight:700,
+                    padding:"6px 4px", borderBottom:"1px dashed rgba(64,52,42,.12)", fontSize:14 }}>
+                    <span>{lab}</span><b>{t[id]||0}票</b>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+          <div className="card reveal">
+            <p className="disp" style={{ margin:"0 0 8px", fontSize:15 }}>🙌 最終ジャッジ</p>
+            {names.map((n,i)=>(
+              <div key={i} style={{ display:"flex", justifyContent:"space-between", fontWeight:700,
+                padding:"6px 4px", borderBottom:"1px dashed rgba(64,52,42,.12)", fontSize:14 }}>
+                <span style={{ color:M_COLOR[i] }}>{M_EMOJI[i]} {n}</span>
+                <b>{ { go:"🙋 行きたい！", talk:"🤔 もう少し相談", other:"👀 別プランも見たい" }[store.final[i]] || "—" }</b>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="reveal no-print" style={{ textAlign:"center", marginTop:16 }}>
+          <button className="big-btn" style={{ background:"var(--ink)", maxWidth:340, margin:"0 auto" }}
+            onClick={()=>window.print()}>🖨️ 印刷・PDFに保存する</button>
+        </p>
+      </section>
+
+      {/* ============ フィナーレ ============ */}
+      <section className="finale">
+        <span className="stars" aria-hidden="true">
+          {[["6%","12%"],["88%","18%"],["16%","72%"],["78%","80%"],["50%","8%"],["30%","30%"],["68%","40%"]].map((p,i)=>(
+            <i key={i} style={{ left:p[0], top:p[1], animationDelay:`${i*0.35}s` }}>✦</i>
+          ))}
+        </span>
+        <div className="wrap">
+          <div style={{ maxWidth:420, margin:"0 auto 20px" }}>
+            <Photo image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Tottori_20151229144508_%2825282451043%29.jpg/1280px-Tottori_20151229144508_%2825282451043%29.jpg"
+              grad={G.night} big="👨‍👩‍👧‍👦" deco={["🎆","⛰️","🚗"]} tall
+              label="鳥取砂丘と日本海（inunami, CC BY 2.0, via Wikimedia Commons）" />
+          </div>
+          <h2 className="disp">
+            見るだけの旅行じゃない。<br/>
+            走って、探して、食べて、笑う。<br/>
+            家族5人でつくる、2泊3日の大冒険！
+          </h2>
+          <div className="no-print" style={{ maxWidth:400, margin:"24px auto 0" }}>
+            <p style={{ fontSize:13, opacity:.85, marginBottom:6 }}>いま答えている人：<b>{M_EMOJI[member]} {names[member]}</b>（下のバーで切り替え）</p>
+            <button className="big-btn" style={{ background:"var(--berry)" }}
+              onClick={()=>castFinal("go", `${names[member]}の「行きたい！」を記録したよ🎉`)}>🙋 この旅行に行きたい！</button>
+            <button className="big-btn" style={{ background:"var(--sea)" }}
+              onClick={()=>castFinal("talk","OK！家族会議セクションで気持ちを書いてみよう✏️")}>🤔 もう少し相談したい</button>
+            <button className="big-btn" style={{ background:"var(--mount)" }}
+              onClick={()=>castFinal("other","りょうかい！「Q6 絶対にやりたいこと」にリクエストを書いてね📝")}>🔀 別プランも見たい</button>
+            <button className="big-btn" style={{ background:"#8a6d3b" }}
+              onClick={()=>document.getElementById("results").scrollIntoView({ behavior:"smooth" })}>📊 家族の投票結果を見る</button>
+          </div>
+          <p style={{ fontSize:12, opacity:.6, marginTop:28 }}>家族旅行プレゼン 2026 ｜ 京都 → 鳥取・大山・蒜山 ｜ 投票・回答はこの端末にだけ保存されます ｜ 写真はWikimedia Commons（各写真にクレジット記載）</p>
+        </div>
+      </section>
+
+      {/* ============ メンバーバー ============ */}
+      <nav className="member-bar no-print" aria-label="投票する人の切り替え">
+        <div className="inner">
+          <span className="label">いま投票<br/>している人</span>
+          {names.map((n,i)=>(
+            <button key={i} className={"m-chip"+(member===i?" on":"")}
+              style={{ background: member===i ? M_COLOR[i] : undefined }}
+              onClick={()=>setMember(i)} aria-pressed={member===i}>
+              {M_EMOJI[i]} {n}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {toast && <div className="toast" role="status">{toast}</div>}
+      {confetti && (
+        <div className="confetti" aria-hidden="true">
+          {Array.from({ length:26 }).map((_,i)=>(
+            <i key={i} style={{ left:`${(i*37)%100}%`, animationDelay:`${(i%9)*0.12}s` }}>
+              {["🎉","🎊","⭐","🏜️","🍦","🔍","⛰️"][i%7]}
+            </i>
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

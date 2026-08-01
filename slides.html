@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>家族旅行スライド｜鳥取・大山・蒜山 2泊3日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Paytone+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dune:#e7c088; --sunset:#f08c1e; --mount:#3e7d4f; --meadow:#8fbf5f;
+    --sea:#2277a8; --sun:#ffcc33; --berry:#e34e4e; --ink:#40342a; --cream:#fdf6e9;
+  }
+  *{ box-sizing:border-box; margin:0; }
+  html,body{ background:#8a7a66; }
+  body{ font-family:'Zen Kaku Gothic New', sans-serif; color:var(--ink); line-height:1.55; }
+  .disp{ font-family:'Mochiy Pop One', sans-serif; font-weight:400; }
+  .num{ font-family:'Paytone One', sans-serif; }
+
+  .slide{
+    width:1280px; height:720px; position:relative; overflow:hidden;
+    background:var(--cream); margin:24px auto; box-shadow:0 10px 40px rgba(0,0,0,.35);
+    background-image:
+      radial-gradient(circle at 12% 6%, rgba(255,204,51,.16), transparent 28%),
+      radial-gradient(circle at 90% 92%, rgba(34,119,168,.08), transparent 30%);
+    padding:44px 56px;
+  }
+  @media print{
+    html,body{ background:#fff; }
+    .slide{ margin:0; box-shadow:none; page-break-after:always;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .slide:last-child{ page-break-after:auto; }
+  }
+  @page{ size:1280px 720px; margin:0; }
+
+  /* ---- photo frame ---- */
+  .ph{ background:#fff; border-radius:16px; padding:8px 8px 8px; box-shadow:0 8px 22px rgba(64,52,42,.22); position:relative;
+    min-height:0; min-width:0; }
+  .ph img{ width:100%; height:100%; object-fit:cover; border-radius:10px; display:block; }
+  .two > div, .foods > div{ min-height:0; }
+  .ph .credit{ position:absolute; right:14px; bottom:12px; font-size:9px; color:#fff; background:rgba(64,52,42,.55);
+    border-radius:6px; padding:1px 8px; letter-spacing:.02em; }
+  .ph .tag{ position:absolute; left:-10px; top:-12px; background:var(--sun); border-radius:999px;
+    padding:4px 16px; font-weight:900; font-size:15px; box-shadow:0 3px 0 rgba(64,52,42,.25);
+    transform:rotate(-3deg); z-index:2; }
+
+  /* ---- common parts ---- */
+  .stamp{ position:absolute; width:104px; height:104px; border-radius:50%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; color:#fff; transform:rotate(-7deg);
+    border:3px dashed rgba(255,255,255,.7); box-shadow:0 6px 0 rgba(64,52,42,.25); z-index:5; }
+  .stamp small{ font-size:13px; letter-spacing:.25em; }
+  .stamp .num{ font-size:40px; line-height:1; }
+  .chip{ display:inline-block; background:var(--sun); border-radius:999px; padding:3px 16px;
+    font-size:15px; font-weight:900; letter-spacing:.06em; }
+  h2.catch{ font-size:40px; line-height:1.35; margin:8px 0 4px; }
+  .spot{ font-size:20px; font-weight:900; }
+  .fun{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .fun li{ background:#fff; border:2px solid rgba(64,52,42,.14); border-radius:999px;
+    padding:6px 16px; font-size:16.5px; font-weight:700; }
+  .kid{ background:#fff6d9; border:2.5px dashed var(--sunset); border-radius:14px; padding:10px 18px;
+    font-weight:900; font-size:18px; margin-top:16px; }
+  .kid small{ display:block; font-size:11.5px; color:var(--sunset); letter-spacing:.12em; font-weight:700; }
+  .mama{ background:linear-gradient(120deg,#ffe9ee,#fff3f0); border-left:7px solid var(--berry);
+    border-radius:12px; padding:10px 18px; font-weight:900; font-size:17px; margin-top:14px; }
+  .mama small{ display:block; font-size:11.5px; color:var(--berry); letter-spacing:.12em; }
+  .foot{ position:absolute; left:56px; right:56px; bottom:16px; display:flex; justify-content:space-between;
+    font-size:11px; color:#a08f78; font-weight:700; letter-spacing:.06em; }
+  .two{ display:flex; gap:36px; align-items:stretch; height:560px; }
+  .two > div{ flex:1; min-width:0; }
+
+  /* ================= S1 title ================= */
+  .s1{ padding:0; color:#fff; }
+  .s1 .bg{ position:absolute; inset:0; }
+  .s1 .bg img{ width:100%; height:100%; object-fit:cover; }
+  .s1 .veil{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,50,80,.25) 0%, rgba(64,42,20,.55) 78%, rgba(50,32,14,.78) 100%); }
+  .s1 .content{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .s1 .badge{ background:var(--berry); border-radius:999px; padding:8px 30px; font-size:20px; letter-spacing:.15em;
+    box-shadow:0 4px 0 rgba(0,0,0,.25); transform:rotate(-2deg); margin-bottom:22px; }
+  .s1 h1{ font-size:88px; line-height:1.2; text-shadow:0 4px 0 rgba(64,52,42,.4), 0 12px 34px rgba(0,0,0,.4); letter-spacing:.01em; }
+  .s1 .copy{ font-size:26px; font-weight:900; margin-top:20px; text-shadow:0 2px 12px rgba(0,0,0,.5); line-height:1.7; }
+  .s1 .sub{ margin-top:24px; background:rgba(255,255,255,.94); color:var(--ink); border-radius:999px;
+    padding:10px 34px; font-size:21px; font-weight:900; box-shadow:0 6px 18px rgba(0,0,0,.3); }
+  .s1 .credit-bl{ position:absolute; left:16px; bottom:10px; font-size:10px; color:rgba(255,255,255,.75); }
+
+  /* ================= S2 route ================= */
+  .route-line{ display:flex; align-items:center; justify-content:space-between; margin:26px 0 8px; }
+  .rstop{ text-align:center; width:132px; }
+  .rstop .pin{ width:76px; height:76px; margin:0 auto 6px; border-radius:50%; background:#fff; border:3.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 4px 0 rgba(64,52,42,.2); }
+  .rstop b{ font-size:16px; display:block; line-height:1.3; }
+  .rstop small{ font-size:12px; color:#8a7a66; font-weight:700; }
+  .rarrow{ flex:1; height:6px; margin:0 2px 40px;
+    background:repeating-linear-gradient(90deg,#b7986a 0 14px, transparent 14px 24px); border-radius:3px; position:relative; }
+  .rarrow::after{ content:"🚗"; position:absolute; right:-4px; top:-19px; font-size:22px; }
+  .points{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+  .points div{ background:#fff; border-radius:14px; padding:13px 18px; font-weight:900; font-size:18px;
+    border:2px solid rgba(64,52,42,.1); box-shadow:0 4px 10px rgba(64,52,42,.08); }
+  .points span{ font-size:26px; margin-right:10px; vertical-align:-3px; }
+
+  /* ================= gourmet grid ================= */
+  .foods{ display:flex; gap:18px; height:430px; }
+  .foods .main{ flex:1.35; }
+  .foods .main .ph{ height:100%; }
+  .foods .list{ flex:1; display:flex; flex-direction:column; gap:10px; }
+  .fitem{ background:#fff; border-radius:14px; padding:10px 18px; display:flex; align-items:center; gap:14px;
+    box-shadow:0 4px 10px rgba(64,52,42,.1); flex:1; }
+  .fitem .e{ font-size:30px; }
+  .fitem b{ font-size:18px; display:block; }
+  .fitem small{ font-size:13px; color:#8a7a66; font-weight:700; }
+
+  /* ================= vs / cards ================= */
+  .vs{ display:flex; gap:22px; }
+  .vcard{ flex:1; background:#fff; border-radius:18px; border:3px solid rgba(64,52,42,.12); padding:18px 22px; }
+  .vcard h3{ font-size:21px; margin-bottom:6px; }
+  .vcard ul{ list-style:none; padding:0; }
+  .vcard li{ font-size:15.5px; font-weight:700; padding:3px 0; }
+  .vsmark{ align-self:center; font-size:30px; font-weight:900; color:var(--berry); font-family:'Paytone One'; flex:none; }
+
+  .budget{ display:flex; gap:22px; margin-top:20px; }
+  .bcard{ flex:1; background:#fff; border-radius:18px; padding:20px 24px; border-top:8px solid; box-shadow:0 6px 16px rgba(64,52,42,.12); }
+  .bcard h3{ font-size:22px; }
+  .bcard .price{ font-size:30px; margin:6px 0 10px; }
+  .bcard li{ font-size:15.5px; font-weight:700; margin-left:18px; padding:2px 0; }
+
+  .member{ background:#fff; border-radius:18px; padding:16px 20px; border-top:7px solid; box-shadow:0 5px 14px rgba(64,52,42,.1); }
+  .member h3{ font-size:21px; margin-bottom:6px; }
+  .member p{ font-size:15.5px; font-weight:700; line-height:1.8; }
+
+  /* ================= closing ================= */
+  .s-end{ padding:0; color:#fff; }
+  .s-end .content h2{ font-size:46px; line-height:1.8; text-shadow:0 3px 0 rgba(64,52,42,.45), 0 10px 30px rgba(0,0,0,.45); }
+  .s-end .next{ margin-top:30px; background:rgba(255,255,255,.95); color:var(--ink); border-radius:16px;
+    padding:14px 36px; font-size:20px; font-weight:900; box-shadow:0 6px 18px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+
+<!-- ============ S1 表紙 ============ -->
+<section class="slide s1">
+  <div class="bg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/1280px-Tottori-Sakyu_Tottori_Japan.JPG" alt="鳥取砂丘の馬の背と歩く人々"></div>
+  <div class="veil"></div>
+  <div class="content">
+    <div class="badge disp">2026.9 連休 ｜ 京都発 ｜ 2泊3日</div>
+    <h1 class="disp">砂丘！コナン！<br>高原グルメ！</h1>
+    <p class="copy">砂丘を走って、コナンの町を探検して、<br>大山と蒜山で遊んで食べる、家族の大冒険！</p>
+    <div class="sub">🚗 京都からレンタカーで行く、鳥取・岡山旅行のご提案</div>
+  </div>
+  <div class="credit-bl">写真: Hashi photo, CC BY-SA 3.0, via Wikimedia Commons</div>
+</section>
+
+<!-- ============ S2 旅の全体像 ============ -->
+<section class="slide">
+  <span class="chip">ROUTE MAP</span>
+  <h2 class="catch disp">旅のルートと、この旅のすごいところ</h2>
+  <div class="route-line">
+    <div class="rstop"><div class="pin">🏯</div><b>京都</b><small>早朝出発</small></div>
+    <div class="rarrow"></div>
+    <div class="rstop"><div class="pin">🏜️</div><b>鳥取砂丘</b><small>DAY1</small></div>
+    <div class="rarrow"></div>
+    <div class="rstop"><div class="pin">🔍</div><b>北栄町<br>コナンの町</b><small>DAY2</small></div>
+    <div class="rarrow"></div>
+    <div class="rstop"><div class="pin">⛰️</div><b>大山</b><small>DAY2</small></div>
+    <div class="rarrow"></div>
+    <div class="rstop"><div class="pin">🐮</div><b>蒜山高原</b><small>DAY3</small></div>
+    <div class="rarrow"></div>
+    <div class="rstop"><div class="pin">🏠</div><b>京都</b><small>夜に帰宅</small></div>
+  </div>
+  <div class="points">
+    <div><span>🏜️</span>巨大な鳥取砂丘を歩く</div>
+    <div><span>🔍</span>名探偵コナンの町を探検</div>
+    <div><span>⛰️</span>大山の大自然と牧場を満喫</div>
+    <div><span>🎡</span>蒜山高原で遊園地や体験</div>
+    <div><span>🍣</span>海鮮・鳥取和牛・乳製品</div>
+    <div><span>♨️</span>温泉やコテージでゆっくり</div>
+  </div>
+  <div class="foot"><span>家族旅行プレゼン 2026</span><span>2 / 15</span></div>
+</section>
+
+<!-- ============ S3 DAY1 鳥取砂丘 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sunset); right:56px; top:36px;"><small>DAY</small><span class="num">1</span></div>
+  <span class="chip">いきなり異世界！</span>
+  <h2 class="catch disp" style="color:#c76a0a;">目の前に広がる、巨大な砂の世界！</h2>
+  <p class="spot">📍 鳥取砂丘（鳥取市）</p>
+  <div class="two" style="height:440px; margin-top:14px;">
+    <div>
+      <figure class="ph" style="height:100%;">
+        <span class="tag">馬の背に登頂チャレンジ！</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/1280px-Tottori-Sakyu_Tottori_Japan.JPG" alt="鳥取砂丘の馬の背を歩く人々">
+        <figcaption class="credit">Hashi photo, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <figure class="ph" style="height:250px;">
+        <span class="tag" style="background:#bfe0ef;">登った先には日本海！</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Tottori_20151229144508_%2825282451043%29.jpg/1280px-Tottori_20151229144508_%2825282451043%29.jpg" alt="鳥取砂丘の稜線越しに見える日本海">
+        <figcaption class="credit">inunami, CC BY 2.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <ul class="fun">
+        <li>🏃 砂山を全力ダッシュ</li><li>📸 ジャンプ写真</li>
+        <li>🐪 ラクダ体験も候補</li><li>🪂 パラグライダーも！</li>
+      </ul>
+      <div class="kid"><small>🗣️ こどもポイント</small>巨大な砂場みたい！どこまで登れるか家族で挑戦！</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY1｜京都→鳥取砂丘→鳥取市内泊</span><span>3 / 15</span></div>
+</section>
+
+<!-- ============ S4 DAY1 砂の美術館 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sunset); right:56px; top:36px;"><small>DAY</small><span class="num">1</span></div>
+  <span class="chip">雨でも楽しめる</span>
+  <h2 class="catch disp" style="color:#c76a0a;">全部、砂でできている巨大アート！</h2>
+  <p class="spot">📍 砂の美術館（鳥取砂丘のすぐ隣）</p>
+  <div class="two" style="height:440px; margin-top:14px;">
+    <div>
+      <figure class="ph" style="height:100%;">
+        <span class="tag">世界トップの砂像彫刻家の作品</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sand_sculpture_%E2%80%9COda_Nobunaga%E2%80%9D_by_Dmitrii_Klimenko%2C_The_Sand_Museum%2C_Tottori_2025.jpg/1280px-Sand_sculpture_%E2%80%9COda_Nobunaga%E2%80%9D_by_Dmitrii_Klimenko%2C_The_Sand_Museum%2C_Tottori_2025.jpg" alt="砂の美術館の巨大砂像（織田信長・2025年展示）">
+        <figcaption class="credit">WikiArtResearcher, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <ul class="fun" style="flex-direction:column; align-items:flex-start;">
+        <li>🗿 見上げるほど巨大な砂像がずらり</li>
+        <li>🌍 テーマは「砂で世界旅行」</li>
+        <li>🔬 細かさに大人も子どもも絶句</li>
+        <li>📸 写真映えスポット多数</li>
+        <li>☔ 屋内だから雨の日でも安心</li>
+      </ul>
+      <div class="kid"><small>🗣️ こどもポイント</small>これ、本当に砂だけでできているの？</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY1｜鳥取砂丘→砂の美術館→鳥取市内グルメ</span><span>4 / 15</span></div>
+</section>
+
+<!-- ============ S5 DAY1 グルメ ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sunset); right:56px; top:36px;"><small>DAY</small><span class="num">1</span></div>
+  <span class="chip" style="background:var(--berry); color:#fff;">GOURMET</span>
+  <h2 class="catch disp" style="color:#c0392b;">夜は鳥取市内で、日本海ごちそう祭り</h2>
+  <div class="foods" style="margin-top:16px;">
+    <div class="main">
+      <figure class="ph" style="height:100%;">
+        <span class="tag">獲れたて！宝石箱みたいな丼</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Kaisen-don_001.jpg/1280px-Kaisen-don_001.jpg" alt="日本海の海鮮丼（イメージ）">
+        <figcaption class="credit">Ocdp, CC0, via Wikimedia Commons（イメージ）</figcaption>
+      </figure>
+    </div>
+    <div class="list">
+      <div class="fitem"><span class="e">🦑</span><div><b>白イカ</b><small>透きとおる甘さ、夏の鳥取の主役</small></div></div>
+      <div class="fitem"><span class="e">🦐</span><div><b>モサエビ</b><small>地元でしか食べられない幻のエビ</small></div></div>
+      <div class="fitem"><span class="e">🍜</span><div><b>鳥取牛骨ラーメン</b><small>ほんのり甘いご当地ソウル麺</small></div></div>
+      <div class="fitem"><span class="e">🍐</span><div><b>二十世紀梨＆梨ソフト</b><small>シャリッとみずみずしい鳥取の顔</small></div></div>
+    </div>
+  </div>
+  <div class="mama"><small>💐 お母さんへのおすすめ</small>海鮮と鳥取ならではの味を楽しむグルメデー</div>
+  <div class="foot"><span>DAY1｜夜は鳥取市内または温泉地に宿泊</span><span>5 / 15</span></div>
+</section>
+
+<!-- ============ S6 DAY2 ふるさと館 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sea); right:56px; top:36px;"><small>DAY</small><span class="num">2</span></div>
+  <span class="chip" style="background:#3f5f9e; color:#fff;">コナンの聖地へ</span>
+  <h2 class="catch disp" style="color:#1b6390;">名探偵コナンの世界に入り込む！</h2>
+  <p class="spot">📍 青山剛昌ふるさと館（北栄町）</p>
+  <div class="two" style="height:440px; margin-top:14px;">
+    <div>
+      <figure class="ph" style="height:100%;">
+        <span class="tag">阿笠博士のビートルがお出迎え</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Gosho-Aoyama_Manga-Factory_Outside.jpg/1280px-Gosho-Aoyama_Manga-Factory_Outside.jpg" alt="青山剛昌ふるさと館の外観と黄色いビートル">
+        <figcaption class="credit">MaedaAkihiko, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <ul class="fun" style="flex-direction:column; align-items:flex-start;">
+        <li>🎨 コナンの原画や貴重な展示</li>
+        <li>🖊️ 青山剛昌先生の仕事場を再現</li>
+        <li>🧩 トリック＆クイズに挑戦</li>
+        <li>🛍️ ここだけのコナングッズ</li>
+        <li>📸 ビートルの前で家族写真</li>
+      </ul>
+      <div class="kid"><small>🗣️ こどもポイント</small>作者のふるさとで、コナン誕生のヒミツを見つけよう！</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY2｜鳥取市内→北栄町（約40分）</span><span>6 / 15</span></div>
+</section>
+
+<!-- ============ S7 DAY2 コナン通り ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sea); right:56px; top:36px;"><small>DAY</small><span class="num">2</span></div>
+  <span class="chip" style="background:#3f5f9e; color:#fff;">探偵ミッション</span>
+  <h2 class="catch disp" style="color:#1b6390;">町中にコナンの仲間がいっぱい！</h2>
+  <p class="spot">📍 コナン通り・コナン駅・米花商店街（約1.4km）</p>
+  <div class="two" style="height:430px; margin-top:14px;">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <figure class="ph" style="flex:1;">
+        <span class="tag">スタートはコナン駅！</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Yura_Station_1.jpg/1280px-Yura_Station_1.jpg" alt="コナン駅（由良駅）の駅舎">
+        <figcaption class="credit">Tzu-hsun Hsu, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <figure class="ph" style="flex:1;">
+        <span class="tag" style="background:#bfe0ef;">コナン大橋を渡ろう</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/Hokuei_Conan_Ohasi_1.jpg" alt="北栄町のコナン大橋">
+        <figcaption class="credit">京浜にけ, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center;">
+      <div style="background:#fff; border-radius:18px; border:3px solid #3f5f9e; padding:20px 26px;">
+        <h3 class="disp" style="font-size:23px; color:#3f5f9e; margin-bottom:10px;">🕵️ 家族対抗！探偵ミッション</h3>
+        <ul style="list-style:none;">
+          <li style="font-size:18px; font-weight:900; padding:6px 0;">☐ コナン像を5つ探そう</li>
+          <li style="font-size:18px; font-weight:900; padding:6px 0;">☐ 推しキャラと写真を撮ろう</li>
+          <li style="font-size:18px; font-weight:900; padding:6px 0;">☐ コナンマンホールを見つけよう</li>
+          <li style="font-size:18px; font-weight:900; padding:6px 0;">☐ 家族で探偵ポーズを撮ろう</li>
+        </ul>
+      </div>
+      <div class="kid"><small>🗣️ こどもポイント</small>どっちのチームが先に全部見つけられるか勝負！</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY2｜ランチはコナンの家 米花商店街で</span><span>7 / 15</span></div>
+</section>
+
+<!-- ============ S8 DAY2 選べるプラン ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sea); right:56px; top:36px;"><small>DAY</small><span class="num">2</span></div>
+  <span class="chip">家族で選ぼう</span>
+  <h2 class="catch disp" style="color:#1b6390;">午後はどっち？ 2つのプラン</h2>
+  <div class="vs" style="margin-top:18px; height:430px;">
+    <div class="vcard" style="display:flex; flex-direction:column;">
+      <h3 class="disp" style="color:#3f5f9e;">🔍 コナンをしっかりプラン</h3>
+      <ul>
+        <li>✨ ふるさと館をじっくり満喫</li>
+        <li>✨ 探偵ミッション全制覇を目指す</li>
+        <li>✨ 米花商店街でゆっくりランチ＆買い物</li>
+      </ul>
+    </div>
+    <div class="vsmark">VS</div>
+    <div class="vcard" style="display:flex; flex-direction:column;">
+      <h3 class="disp" style="color:#7a5fa0;">🖼️ 美術館も楽しむプラン</h3>
+      <figure class="ph" style="flex:1; margin:6px 0 10px;">
+        <span class="tag" style="background:#cbb3e0;">2025年オープンの新スポット</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tottori_Prefectural_Museum_of_Art.jpg/1280px-Tottori_Prefectural_Museum_of_Art.jpg" alt="鳥取県立美術館の外観（倉吉市）">
+        <figcaption class="credit">Vetalapancavimsatika, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <ul>
+        <li>✨ 鳥取県立美術館（倉吉）で現代アート＆体験型展示</li>
+        <li>✨ 「これ何に見える？」家族でアートクイズ</li>
+        <li>✨ 雨の日はこちらが安心</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>DAY2｜どちらでも夕方には大山へ移動（約1時間）</span><span>8 / 15</span></div>
+</section>
+
+<!-- ============ S9 DAY2 大山 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--mount); right:56px; top:36px;"><small>DAY</small><span class="num">2</span></div>
+  <span class="chip" style="background:var(--meadow);">大自然ゾーンへ</span>
+  <h2 class="catch disp" style="color:#31663f;">大きな山と牧場で、空気までおいしい！</h2>
+  <p class="spot">📍 大山・大山まきばみるくの里</p>
+  <div class="two" style="height:430px; margin-top:14px;">
+    <div>
+      <figure class="ph" style="height:100%;">
+        <span class="tag">中国地方の最高峰「伯耆富士」</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Daisen_01.jpg" alt="大山（伯耆富士）の山容">
+        <figcaption class="credit">kobeoyaji, CC BY 2.1 JP, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <figure class="ph" style="height:240px;">
+        <span class="tag" style="background:var(--meadow);">みるくの里の大草原</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Daisen_Village_of_Milk_Ranch_No%2C4.JPG/1280px-Daisen_Village_of_Milk_Ranch_No%2C4.JPG" alt="大山まきばみるくの里の芝生広場と眺望">
+        <figcaption class="credit">Mti, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <ul class="fun">
+        <li>📸 大山バックに家族写真</li><li>🌿 広い芝生で遊ぶ</li>
+        <li>🍦 名物・牧場ソフト</li><li>♨️ 温泉でひとやすみ</li>
+      </ul>
+      <div class="kid"><small>🗣️ こどもポイント</small>牛さんの近くで食べるソフトクリームは特別うまい！</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY2｜夜は大山または蒜山で宿泊</span><span>9 / 15</span></div>
+</section>
+
+<!-- ============ S10 DAY2 ごほうびディナー＆宿 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--sea); right:56px; top:36px;"><small>DAY</small><span class="num">2</span></div>
+  <span class="chip" style="background:var(--berry); color:#fff;">ごほうびディナー＆お宿</span>
+  <h2 class="catch disp" style="color:#c0392b;">2泊目の夜は、鳥取和牛と選べるお宿</h2>
+  <div style="display:flex; gap:24px; height:430px; margin-top:16px;">
+    <figure class="ph" style="flex:1.1;">
+      <span class="tag">実は和牛のルーツ県！</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Yonezawa_Beef_Steak.jpg/1280px-Yonezawa_Beef_Steak.jpg" alt="和牛ステーキ（イメージ）">
+      <figcaption class="credit">Totti, CC BY-SA 4.0, via Wikimedia Commons（イメージ）</figcaption>
+    </figure>
+    <div style="flex:1.3; display:flex; flex-direction:column; gap:12px;">
+      <div class="vcard"><h3 class="disp" style="color:#c07a44;">♨️ 温泉旅館</h3>
+        <ul><li>会席料理＋温泉で疲れをリセット。お母さん満足度No.1</li></ul></div>
+      <div class="vcard"><h3 class="disp" style="color:var(--mount);">🏨 高原ホテル</h3>
+        <ul><li>大山・蒜山の絶景と朝食の乳製品。移動もラク</li></ul></div>
+      <div class="vcard"><h3 class="disp" style="color:#3f5f9e;">🏡 コテージ</h3>
+        <ul><li>5人でゆったり＆BBQ。子どもが騒いでも安心の特別感</li></ul></div>
+      <div class="mama" style="margin-top:2px;"><small>💐 お母さんへのおすすめ</small>鳥取和牛か温泉宿の会席料理を楽しむ、ごほうびディナー</div>
+    </div>
+  </div>
+  <div class="foot"><span>1泊目は鳥取市内ホテル（砂丘・海鮮に近くてコスパ◎）</span><span>10 / 15</span></div>
+</section>
+
+<!-- ============ S11 DAY3 蒜山高原 ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--mount); right:56px; top:36px;"><small>DAY</small><span class="num">3</span></div>
+  <span class="chip" style="background:var(--meadow);">旅のフィナーレ</span>
+  <h2 class="catch disp" style="color:#31663f;">緑いっぱいの高原で、家族みんなが遊べる！</h2>
+  <p class="spot">📍 蒜山高原（岡山県真庭市）</p>
+  <div class="two" style="height:430px; margin-top:14px;">
+    <div>
+      <figure class="ph" style="height:100%;">
+        <span class="tag">蒜山三座と大草原</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hiruzen_01.jpg/1280px-Hiruzen_01.jpg" alt="蒜山三座と牧草地の風景">
+        <figcaption class="credit">Reggaeman, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <figure class="ph" style="height:240px;">
+        <span class="tag" style="background:var(--meadow);">ジャージー牛に会える</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Hiruzenn_jya-ji.jpg/1280px-Hiruzenn_jya-ji.jpg" alt="蒜山高原で放牧されるジャージー牛">
+        <figcaption class="credit">osami, Public domain, via Wikimedia Commons</figcaption>
+      </figure>
+      <ul class="fun">
+        <li>🚲 高原サイクリング</li><li>⛰️ 蒜山三座の絶景</li>
+        <li>🐮 ジャージー牛の放牧</li><li>🚗 絶景高原ドライブ</li>
+      </ul>
+      <div class="kid"><small>🗣️ こどもポイント</small>最終日もまだまだ遊び足りない人、集合〜！</div>
+    </div>
+  </div>
+  <div class="foot"><span>DAY3｜午前たっぷり遊んで、午後に京都へ</span><span>11 / 15</span></div>
+</section>
+
+<!-- ============ S12 DAY3 遊園地vs自然体験＋グルメ ============ -->
+<section class="slide">
+  <div class="stamp" style="background:var(--mount); right:56px; top:36px;"><small>DAY</small><span class="num">3</span></div>
+  <span class="chip">最後の家族会議ポイント</span>
+  <h2 class="catch disp" style="color:#31663f;">遊園地？自然体験？＋締めのご当地グルメ</h2>
+  <div style="display:flex; gap:22px; height:440px; margin-top:14px;">
+    <div style="flex:1.2; display:flex; flex-direction:column;">
+      <figure class="ph" style="flex:1;">
+        <span class="tag">A案：ジョイフルパーク</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Joyful_Park_01.jpg/1280px-Joyful_Park_01.jpg" alt="ヒルゼン高原センター・ジョイフルパークの園内">
+        <figcaption class="credit">Phronimoi, CC BY-SA 3.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <div class="vs" style="margin-top:12px;">
+        <div class="vcard" style="padding:10px 16px;"><ul>
+          <li>🎡 A案：高原の遊園地。絶叫系も家族で乗れる系も</li>
+          <li>🚲 B案：サイクリング・牧場体験・アイス作り</li>
+        </ul></div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+      <figure class="ph" style="flex:1;">
+        <span class="tag" style="background:var(--sun);">B-1王者！ひるぜん焼そば</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Hiruzen_Yakisoba_by_Omiya_Yokocho.jpg/1280px-Hiruzen_Yakisoba_by_Omiya_Yokocho.jpg" alt="ひるぜん焼そば">
+        <figcaption class="credit">Miyuki Meinaka, CC BY-SA 4.0, via Wikimedia Commons</figcaption>
+      </figure>
+      <figure class="ph" style="flex:1;">
+        <span class="tag" style="background:var(--meadow);">濃厚ジャージーソフト</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Nogawa_Park_shop%27s_Soft_ice_cream_in_Nov_2007.jpg" alt="ソフトクリーム（イメージ）">
+        <figcaption class="credit">Kazuhiko Maeda, CC BY 2.0, via Wikimedia Commons（イメージ）</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="mama" style="position:absolute; left:56px; right:56px; bottom:34px;"><small>💐 お母さんへのおすすめ</small>高原スイーツとご当地グルメを一気に楽しむ！（ジンギスカン・チーズケーキ・ヨーグルトも）</div>
+  <div class="foot"><span></span><span>12 / 15</span></div>
+</section>
+
+<!-- ============ S13 家族それぞれの楽しみ方 ============ -->
+<section class="slide">
+  <span class="chip">FOR EVERYONE</span>
+  <h2 class="catch disp">家族それぞれに、ちゃんと「推しポイント」</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;">
+    <div class="member" style="border-color:#f08c1e;"><h3 class="disp">🧑 中学生</h3>
+      <p>コナン聖地巡礼／砂丘チャレンジ／映え写真／遊園地の絶叫系／ご当地グルメ</p></div>
+    <div class="member" style="border-color:#3e7d4f;"><h3 class="disp">🧒👧 小学生×2</h3>
+      <p>巨大砂場みたいな砂丘／コナン像探しミッション／牧場の動物／ソフトクリーム／遊園地／コテージや温泉</p></div>
+    <div class="member" style="border-color:#e34e4e;"><h3 class="disp">👩 お母さん</h3>
+      <p>日本海の海鮮／鳥取和牛／温泉／高原カフェ／梨スイーツ／蒜山乳製品／ゆっくり食事を楽しめる宿</p></div>
+    <div class="member" style="border-color:#2277a8;"><h3 class="disp">👨 お父さん</h3>
+      <p>家族の体験づくり／自然や地理の学び／コナンの町歩き／写真・SNS投稿／無理のないドライブルート設計</p></div>
+  </div>
+  <div class="kid" style="margin-top:18px;"><small>🎯 この旅のコンセプト</small>「全員に見せ場がある」2泊3日。誰かのガマンで成り立つ旅にしない！</div>
+  <div class="foot"><span>家族旅行プレゼン 2026</span><span>13 / 15</span></div>
+</section>
+
+<!-- ============ S14 予算 ============ -->
+<section class="slide">
+  <span class="chip" style="background:var(--ink); color:#ffe9b8;">BUDGET</span>
+  <h2 class="catch disp">予算は3プランから選べます</h2>
+  <p style="font-size:17px; font-weight:700; color:#8a7a66;">レンタカー3〜4.5万／高速・ガソリン2〜2.7万／宿2泊5.5〜9.5万／食事3〜5万／入場・体験1.5〜3万（5人家族）</p>
+  <div class="budget">
+    <div class="bcard" style="border-color:#3e7d4f;">
+      <h3 class="disp">🐷 節約プラン</h3>
+      <div class="price num" style="color:#3e7d4f;">15〜18<span style="font-size:18px;">万円</span></div>
+      <ul><li>ビジネスホテル中心</li><li>無料・低料金スポット多め</li><li>グルメは昼メインで賢く</li></ul>
+    </div>
+    <div class="bcard" style="border-color:#f08c1e; transform:scale(1.04); box-shadow:0 10px 26px rgba(240,140,30,.3);">
+      <h3 class="disp">⚖️ バランスプラン <span class="chip" style="font-size:12px; vertical-align:4px;">おすすめ</span></h3>
+      <div class="price num" style="color:#f08c1e;">19〜22<span style="font-size:18px;">万円</span></div>
+      <ul><li>1泊ホテル＋1泊温泉orコテージ</li><li>グルメと体験を適度に楽しむ</li><li>いちばん現実的な本命案</li></ul>
+    </div>
+    <div class="bcard" style="border-color:#e34e4e;">
+      <h3 class="disp">👑 ごほうびプラン</h3>
+      <div class="price num" style="color:#e34e4e;">23〜25<span style="font-size:18px;">万円〜</span></div>
+      <ul><li>温泉旅館でゆったり</li><li>鳥取和牛・会席料理</li><li>体験もたっぷり多めに</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>合計目安：約15万〜25万円</span><span>14 / 15</span></div>
+</section>
+
+<!-- ============ S15 クロージング ============ -->
+<section class="slide s1 s-end">
+  <div class="bg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Tottori_20151229144508_%2825282451043%29.jpg/1280px-Tottori_20151229144508_%2825282451043%29.jpg" alt="鳥取砂丘の稜線と日本海"></div>
+  <div class="veil"></div>
+  <div class="content">
+    <h2 class="disp">見るだけの旅行じゃない。<br>走って、探して、食べて、笑う。<br>家族5人でつくる、2泊3日の大冒険！</h2>
+    <div class="next">🗳️ このあとは投票タイム！スマホの「家族旅行プレゼン」アプリで、行きたい場所に投票しよう</div>
+  </div>
+  <div class="credit-bl">写真: inunami, CC BY 2.0, via Wikimedia Commons ／ 本資料の写真はすべてWikimedia Commons（CC等のフリーライセンス）を使用</div>
+</section>
+
+</body>
+</html>
